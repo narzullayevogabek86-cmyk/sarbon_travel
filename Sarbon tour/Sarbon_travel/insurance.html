@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayohat Sug'urtasi - Sarbon Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Playfair Display', 'serif'] },
+                    colors: {
+                        primary: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 300: '#fda4af', 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 800: '#9f1239', 900: '#881337' }, // Rose theme
+                    },
+                    animation: { 'fade-in': 'fadeIn 0.5s ease-in-out', 'slide-up': 'slideUp 0.5s ease-out' }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn { @apply inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2; }
+            .btn-primary { @apply bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:from-primary-700 hover:to-primary-800 focus:ring-primary-500 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5; }
+            .card { @apply bg-white rounded-xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_25px_-5px_rgba(0,0,0,0.1),0_10px_30px_-5px_rgba(0,0,0,0.04)] transition-all duration-300; }
+            .container-custom { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+            .input { @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none; }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gray-50 text-gray-900 font-sans antialiased dark:bg-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md py-4 shadow-sm dark:bg-gray-900/90 dark:border-b dark:border-gray-800">
+        <div class="container-custom">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <a href="index.html"
+                        class="lg:hidden p-2 -ml-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <div class="h-10 w-auto overflow-hidden rounded-lg"><img src="img/logo.jpg" alt="Logo"
+                                class="h-full w-auto object-contain"></div>
+                        <h1 class="text-xl font-display font-bold text-gray-900 dark:text-white">Sarbon Travel</h1>
+                    </a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html"
+                        class="text-gray-700 hover:text-primary-600 font-medium transition-colors dark:text-gray-300 dark:hover:text-primary-400">Bosh
+                        sahifa</a>
+                    <a href="flights.html"
+                        class="text-gray-700 hover:text-primary-600 font-medium transition-colors dark:text-gray-300 dark:hover:text-primary-400">Aviachiptalar</a>
+                    <a href="insurance.html"
+                        class="text-primary-600 font-bold transition-colors dark:text-primary-400">Sug'urta</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()"
+                        class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                                fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                        <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Burger Menu Button -->
+                    <button onclick="toggleMobileMenu()"
+                        class="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-gray-900 transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col">
+        <div class="p-6 flex justify-between items-center border-b border-gray-100 dark:border-gray-800">
+            <span class="text-xl font-bold font-display text-gray-900 dark:text-white">Menu</span>
+            <button onclick="toggleMobileMenu()"
+                class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 flex flex-col space-y-4">
+            <a href="index.html" class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Bosh
+                sahifa</a>
+            <a href="tours.html"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Turlar</a>
+            <a href="flights.html"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Aviachiptalar</a>
+            <a href="visa.html"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Viza</a>
+            <a href="hotels.html"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Mehmonxonalar</a>
+            <a href="insurance.html"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Sug'urta</a>
+
+            <div class="flex items-center justify-between mt-4 border-t border-gray-100 dark:border-gray-800 pt-4">
+                <span class="text-gray-600 dark:text-gray-400">Tungi rejim</span>
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    <svg id="mobile-theme-sun" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                            fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg id="mobile-theme-moon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="relative w-full h-[50vh] flex items-center justify-center mt-20">
+        <div class="absolute inset-0 bg-cover bg-center fixed"
+            style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80')">
+            <div class="absolute inset-0 bg-gradient-to-b from-rose-900/60 to-rose-900/30"></div>
+        </div>
+        <div class="relative z-10 text-center text-white p-4 animate-slide-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 font-display">Sayohat Sug'urtasi</h1>
+            <p class="text-xl md:text-2xl font-light text-white/90">Xavfsiz sayohat garovi</p>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <section class="py-20 dark:bg-gray-900">
+        <div class="container-custom">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white font-display">Sug'urta Paketlari</h2>
+            </div>
+            <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="col-span-full py-20 flex justify-center">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="container-custom text-center">
+            <div class="h-14 w-auto overflow-hidden rounded-lg mb-4 inline-block bg-white p-1">
+                <img src="img/logo.jpg" alt="Sarbon Travel" class="h-full w-auto object-contain">
+            </div>
+            <p class="text-gray-400">&copy; 2026. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] hidden transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div
+                class="bg-white/90 backdrop-blur-xl border border-white/50 shadow-2xl rounded-3xl w-full max-h-[90vh] overflow-y-auto dark:bg-gray-900/90 dark:border-gray-700/50">
+                <div class="p-6 border-b border-gray-100/50 flex justify-between items-center dark:border-gray-700/50">
+                    <h3
+                        class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-blue-600 dark:from-primary-400 dark:to-blue-400">
+                        Sug'urta rasmiylashtirish</h3>
+                    <button onclick="closeBookingModal()"
+                        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div id="booking-summary"
+                        class="mb-6 p-4 bg-white/50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700 hidden">
+                    </div>
+                    <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Pasport
+                                    egasi F.I.Sh</label>
+                                <input type="text" required placeholder="Pasport egasi F.I.Sh"
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Telefon
+                                    raqam</label>
+                                <input type="tel" required placeholder="Telefon raqam"
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Ketish</label>
+                                    <input type="date" required
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Qaytish</label>
+                                    <input type="date" required
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white">
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Add-ons Container -->
+                            <div id="booking-addons" class="hidden"></div>
+                        </div>
+                        <input type="hidden" id="booking-package-id">
+                        <button type="submit"
+                            class="btn btn-primary w-full py-4 rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transition-all font-bold text-lg mt-6">Rasmiylashtirish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetailsModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl">
+            <div
+                class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 id="details-title" class="text-2xl font-bold text-white font-display">Ma'lumot</h3>
+                    <button onclick="closeDetailsModal()" class="text-white/70 hover:text-white"><svg class="w-6 h-6"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg></button>
+                </div>
+                <div id="details-loading" class="text-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+                    <p class="text-white/80">Yuklanmoqda...</p>
+                </div>
+                <div id="details-content" class="hidden text-white/90 space-y-4 leading-relaxed text-lg"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = (typeof insurancePackages !== 'undefined') ? insurancePackages : [];
+            if (window.renderItems) window.renderItems('items-grid', items);
+        });
+    </script>
+</body>
+
+</html>

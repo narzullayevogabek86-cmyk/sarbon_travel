@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tez kunda - Sarbon Travel</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Playfair Display', 'serif'] },
+                    colors: {
+                        primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 flex items-center justify-center min-h-screen text-center px-4">
+    <div class="max-w-xl">
+        <div class="mb-8 flex justify-center">
+            <div class="h-16 w-auto overflow-hidden rounded-lg">
+                <img src="img/logo.jpg" alt="Logo" class="h-full w-auto object-contain">
+            </div>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4">Tez kunda!</h1>
+        <p class="text-xl text-gray-600 mb-8">Ushbu sahifa hozirda ishlab chiqilmoqda. Tez orada yangi ajoyib
+            xizmatlarni taqdim etamiz.</p>
+        <a href="index.html"
+            class="inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-300 bg-primary-600 text-white hover:bg-primary-700 px-8 py-3 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+            Bosh sahifaga qaytish
+        </a>
+    </div>
+</body>
+
+</html>

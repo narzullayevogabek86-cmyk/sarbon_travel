@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzbekistan Travel Agency - Dunyoni kashf eting</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8',
+                            500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e', 950: '#082f49',
+                        },
+                        accent: {
+                            50: '#fef3c7', 100: '#fde68a', 200: '#fcd34d', 300: '#fbbf24', 400: '#f59e0b',
+                            500: '#d97706', 600: '#b45309', 700: '#92400e', 800: '#78350f', 900: '#451a03',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn {
+                @apply inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+            }
+            .btn-primary {
+                @apply bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:from-primary-700 hover:to-primary-800 focus:ring-primary-500 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+            }
+            .btn-accent {
+                @apply bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-600 hover:to-accent-700 focus:ring-accent-500 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+            }
+            .btn-lg { @apply px-8 py-4 text-lg; }
+            .btn-md { @apply px-6 py-3 text-base; }
+            .btn-sm { @apply px-4 py-2 text-sm; }
+            
+            .card {
+                @apply bg-white rounded-xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_25px_-5px_rgba(0,0,0,0.1),0_10px_30px_-5px_rgba(0,0,0,0.04)] transition-all duration-300;
+            }
+            .card-hover { @apply transform hover:-translate-y-1; }
+            .container-custom { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+            
+            .input {
+                @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 outline-none;
+            }
+        }
+        
+        .swiper-pagination-bullet {
+             background-color: rgba(255,255,255,0.7) !important;
+             width: 12px; height: 12px; opacity: 1;
+        }
+        .swiper-pagination-bullet-active {
+            background-color: white !important;
+            width: 32px; border-radius: 999px;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: white !important;
+            width: 48px; height: 48px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 24px !important;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body
+    class="bg-gray-50 text-gray-900 font-sans antialiased dark:bg-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md py-6 dark:bg-gray-900/90 dark:border-b dark:border-gray-800">
+        <div class="container-custom">
+            <div class="flex items-center justify-between">
+                <!-- Mobile Menu Button (Left) - Optional or keep Logo left, Burger Right -->
+
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="h-12 w-auto overflow-hidden rounded-lg">
+                        <img src="img/logo.jpg" alt="Sarbon Travel Logo" class="h-full w-auto object-contain">
+                    </div>
+                    <div>
+                        <h1
+                            class="text-2xl font-display font-bold text-gray-900 leading-none group-hover:text-primary-600 transition-colors dark:text-white">
+                            Sarbon Travel</h1>
+                        <p
+                            class="text-[11px] text-gray-500 font-medium tracking-widest uppercase mt-0.5 hidden lg:block">
+                            Sizning
+                            sayohatingiz - bizning merosimiz</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#hero"
+                        class="text-gray-700 hover:text-primary-600 font-medium transition-colors dark:text-gray-300 dark:hover:text-primary-400">Bosh
+                        sahifa</a>
+                    <a href="#packages"
+                        class="text-gray-700 hover:text-primary-600 font-medium transition-colors dark:text-gray-300 dark:hover:text-primary-400">Turlar</a>
+                    <a href="#services"
+                        class="text-gray-700 hover:text-primary-600 font-medium transition-colors dark:text-gray-300 dark:hover:text-primary-400">Xizmatlar</a>
+                    <a href="#about"
+                        class="text-gray-700 hover:text-primary-600 font-medium transition-colors dark:text-gray-300 dark:hover:text-primary-400">Biz
+                        haqimizda</a>
+
+                </div>
+
+                <!-- CTA & Mobile Burger -->
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" onclick="toggleTheme()"
+                        class="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 transition-colors focus:outline-none hidden lg:block">
+                        <!-- Sun Icon (for Dark Mode) -->
+                        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                                fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                        <!-- Moon Icon (for Light Mode) -->
+                        <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+
+                    <div id="auth-container" class="hidden lg:block">
+                        <button id="auth-btn" onclick="openLoginModal()"
+                            class="btn btn-primary btn-md rounded-full">Kirish</button>
+                        <div id="user-dropdown" class="relative hidden">
+                            <button onclick="toggleUserMenu()" class="flex items-center focus:outline-none">
+                                <div id="user-icon-container"
+                                    class="w-10 h-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z">
+                                        </path>
+                                    </svg>
+                                </div>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div id="user-menu-content"
+                                class="absolute right-0 mt-3 w-56 bg-white rounded-xl shadow-xl border border-gray-100 hidden overflow-hidden z-50 transform origin-top-right transition-all duration-200">
+                                <div class="px-5 py-4 border-b border-gray-50 bg-gray-50/50">
+                                    <p class="text-xs text-uppercase font-bold text-gray-400 tracking-wider mb-1">HISOB
+                                    </p>
+                                    <p id="user-email-display" class="text-sm font-medium text-gray-900 truncate">
+                                        foydalanuvchi@mail.uz</p>
+                                </div>
+                                <div class="py-2">
+                                    <button onclick="logout()"
+                                        class="w-full text-left px-5 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors flex items-center">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                            </path>
+                                        </svg>
+                                        Chiqish
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Burger Menu Button -->
+                    <button onclick="toggleMobileMenu()"
+                        class="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-gray-900 transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col">
+        <div class="p-6 flex justify-between items-center border-b border-gray-100 dark:border-gray-800">
+            <span class="text-xl font-bold font-display text-gray-900 dark:text-white">Menu</span>
+            <button onclick="toggleMobileMenu()"
+                class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 flex flex-col space-y-4">
+            <a href="#hero" onclick="toggleMobileMenu()"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Bosh sahifa</a>
+            <a href="#packages" onclick="toggleMobileMenu()"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Turlar</a>
+            <a href="#services" onclick="toggleMobileMenu()"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Xizmatlar</a>
+            <a href="#about" onclick="toggleMobileMenu()"
+                class="text-xl font-medium text-gray-900 dark:text-white hover:text-primary-600">Biz haqimizda</a>
+
+            <hr class="border-gray-100 dark:border-gray-800 my-4">
+
+            <button onclick="openLoginModal(); toggleMobileMenu()"
+                class="w-full py-3 rounded-xl bg-primary-600 text-white font-bold text-lg shadow-lg">Kirish</button>
+
+            <div class="flex items-center justify-between mt-4">
+                <span class="text-gray-600 dark:text-gray-400">Tungi rejim</span>
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                    <svg id="mobile-theme-sun" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                            fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg id="mobile-theme-moon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Slider -->
+    <div id="hero" class="relative w-full h-screen">
+        <div class="swiper mySwiper w-full h-full">
+            <div class="swiper-wrapper" id="hero-swiper-wrapper">
+                <!-- Slides injected by JS -->
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+
+    <section id="services" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container-custom">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 dark:text-white">Bizning
+                    xizmatlarimiz</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto dark:text-gray-400">Sayohatingizni mukammal qilish
+                    uchun barcha kerakli
+                    xizmatlar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- ========== XIZMAT 1: XALQARO TURLAR ========== -->
+                <a href="tours.html"
+                    class="group relative overflow-hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100/50 dark:border-gray-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent dark:from-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -right-10 -top-10 bg-blue-100/30 dark:bg-blue-900/10 w-40 h-40 rounded-full blur-3xl group-hover:bg-blue-200/40 dark:group-hover:bg-blue-800/20 transition-colors duration-500">
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-blue-50 to-blue-100 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300">
+                            <svg class="w-10 h-10 text-blue-600 dark:text-blue-400 group-hover:rotate-12 transition-transform duration-500"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" />
+                            </svg>
+                        </div>
+                        <h3
+                            class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Xalqaro turlar</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">Dunyoning eng go'zal va
+                            mashhur
+                            manzillariga unutilmas sayohatlar</p>
+                        <span
+                            class="inline-flex items-center text-blue-600 dark:text-blue-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            Batafsil ko'rish
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ========== XIZMAT 2: AVIACHIPTALAR ========== -->
+                <a href="flights.html"
+                    class="group relative overflow-hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100/50 dark:border-gray-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-orange-50/50 to-transparent dark:from-orange-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -right-10 -top-10 bg-orange-100/30 dark:bg-orange-900/10 w-40 h-40 rounded-full blur-3xl group-hover:bg-orange-200/40 dark:group-hover:bg-orange-800/20 transition-colors duration-500">
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-orange-50 to-orange-100 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300">
+                            <svg class="w-10 h-10 text-orange-500 dark:text-orange-400 group-hover:-rotate-12 transition-transform duration-500"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </div>
+                        <h3
+                            class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                            Aviachiptalar</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">Dunyoning istalgan
+                            nuqtasiga eng maqbul
+                            narxlarda aviachiptalar</p>
+                        <span
+                            class="inline-flex items-center text-orange-600 dark:text-orange-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            Batafsil ko'rish
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ========== XIZMAT 3: MEHMONXONALAR ========== -->
+                <a href="hotels.html"
+                    class="group relative overflow-hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100/50 dark:border-gray-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-violet-50/50 to-transparent dark:from-violet-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -right-10 -top-10 bg-violet-100/30 dark:bg-violet-900/10 w-40 h-40 rounded-full blur-3xl group-hover:bg-violet-200/40 dark:group-hover:bg-violet-800/20 transition-colors duration-500">
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-violet-50 to-violet-100 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="w-10 h-10 group-hover:rotate-6 transition-transform duration-500"
+                                viewBox="0 0 36 36">
+                                <path fill="#C1694F"
+                                    d="M21 15a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4h13a4 4 0 0 1 4 4z" />
+                                <path fill="#C1694F"
+                                    d="M36 6a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4z" />
+                                <path fill="#FFCC4D" d="M0 12v22a2 2 0 0 0 2 2h31V12z" />
+                                <path fill="#55ACEE" d="M2 32h12v4H2zm0-6h16v4H2z" />
+                                <path fill="#FFE8B6" d="M16 5v31h18a2 2 0 0 0 2-2V5z" />
+                                <path fill="#55ACEE" d="M18 20h16v4H18zm0-6h16v4H18zm0-6h16v4H18zm0 18h16v4H18z" />
+                                <path fill="#FFE8B6" d="M22 7h2v24h-2zm6 0h2v24h-2z" />
+                                <path fill="#3B88C3" d="M22 32h8v4h-8zM10 14v4H6v-4H4v10h2v-4h4v4h2V14z" />
+                                <path fill="#FFCC4D" d="M7 25h2v6H7zm7 0h2v6h-2z" />
+                            </svg>
+                        </div>
+                        <h3
+                            class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                            Mehmonxonalar</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">Hamyonbop hostellardan
+                            tortib 5 yulduzli
+                            lyuks mehmonxonalargacha</p>
+                        <span
+                            class="inline-flex items-center text-violet-600 dark:text-violet-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            Batafsil ko'rish
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ========== XIZMAT 4: VIZA XIZMATLARI ========== -->
+                <a href="visa.html"
+                    class="group relative overflow-hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100/50 dark:border-gray-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-emerald-50/50 to-transparent dark:from-emerald-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -right-10 -top-10 bg-emerald-100/30 dark:bg-emerald-900/10 w-40 h-40 rounded-full blur-3xl group-hover:bg-emerald-200/40 dark:group-hover:bg-emerald-800/20 transition-colors duration-500">
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-emerald-50 to-emerald-100 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                class="w-10 h-10 text-emerald-600 dark:text-emerald-400 group-hover:rotate-12 transition-transform duration-500"
+                                viewBox="0 0 16 16">
+                                <path
+                                    d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M6 8a2 2 0 1 1 4 0 2 2 0 0 1-4 0m-.5 4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z" />
+                                <path
+                                    d="M3.232 1.776A1.5 1.5 0 0 0 2 3.252v10.95c0 .445.191.838.49 1.11.367.422.908.688 1.51.688h8a2 2 0 0 0 2-2V4a2 2 0 0 0-1-1.732v-.47A1.5 1.5 0 0 0 11.232.321l-8 1.454ZM4 3h8a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1" />
+                            </svg>
+                        </div>
+                        <h3
+                            class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            Viza xizmatlari</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">Yevropa, AQSH va Osiyo
+                            davlatlariga viza
+                            olishda professional ko'mak</p>
+                        <span
+                            class="inline-flex items-center text-emerald-600 dark:text-emerald-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            Batafsil ko'rish
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ========== XIZMAT 5: SAYOHAT SUG'URTASI ========== -->
+                <a href="insurance.html"
+                    class="group relative overflow-hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100/50 dark:border-gray-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-rose-50/50 to-transparent dark:from-rose-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -right-10 -top-10 bg-rose-100/30 dark:bg-rose-900/10 w-40 h-40 rounded-full blur-3xl group-hover:bg-rose-200/40 dark:group-hover:bg-rose-800/20 transition-colors duration-500">
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-rose-50 to-rose-100 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300">
+                            <svg class="w-10 h-10 text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform duration-500"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="M9 12l2 2 4-4" />
+                            </svg>
+                        </div>
+                        <h3
+                            class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                            Sayohat sug'urtasi</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">Kutilmagan holatlardan
+                            himoyalanish uchun
+                            to'liq sug'urta paketi</p>
+                        <span
+                            class="inline-flex items-center text-rose-600 dark:text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            Batafsil ko'rish
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- ========== XIZMAT 6: TRANSFER XIZMATLARI ========== -->
+                <a href="transfers.html"
+                    class="group relative overflow-hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100/50 dark:border-gray-700">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-indigo-50/50 to-transparent dark:from-indigo-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="absolute -right-10 -top-10 bg-indigo-100/30 dark:bg-indigo-900/10 w-40 h-40 rounded-full blur-3xl group-hover:bg-indigo-200/40 dark:group-hover:bg-indigo-800/20 transition-colors duration-500">
+                    </div>
+
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-indigo-50 to-indigo-100 dark:from-gray-700 dark:to-gray-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="w-10 h-10 group-hover:translate-x-1 transition-transform duration-500"
+                                viewBox="0 0 48 48">
+                                <title>In-transit SVG Icon</title>
+                                <path fill="#FFC107"
+                                    d="M44 36H30V16c0-1.1.9-2 2-2h8c.6 0 1.2.3 1.6.8l6 7.7c.3.4.4.8.4 1.2V32c0 2.2-1.8 4-4 4" />
+                                <g fill="#9575CD">
+                                    <path d="M8 36h22V13c0-2.2-1.8-4-4-4H4v23c0 2.2 1.8 4 4 4" />
+                                    <path d="M0 9h10v2H0zm0 5h10v2H0zm0 5h10v2H0zm0 5h10v2H0z" />
+                                </g>
+                                <path fill="#7E57C2" d="M4 11h16v2H4zm0 5h12v2H4zm0 5h8v2H4zm0 5h4v2H4z" />
+                                <g fill="#37474F">
+                                    <circle cx="39" cy="36" r="5" />
+                                    <circle cx="16" cy="36" r="5" />
+                                </g>
+                                <g fill="#78909C">
+                                    <circle cx="39" cy="36" r="2.5" />
+                                    <circle cx="16" cy="36" r="2.5" />
+                                </g>
+                                <path fill="#455A64"
+                                    d="M44 26h-3.6c-.3 0-.5-.1-.7-.3l-1.4-1.4c-.2-.2-.4-.3-.7-.3H34c-.6 0-1-.4-1-1v-6c0-.6.4-1 1-1h5.5c.3 0 .6.1.8.4l4.5 5.4c.1.2.2.4.2.6V25c0 .6-.4 1-1 1" />
+                            </svg>
+                        </div>
+                        <h3
+                            class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            Transfer xizmatlari</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">Aeroportdan kutib olish
+                            va shaharlararo
+                            qulay transport xizmati</p>
+                        <span
+                            class="inline-flex items-center text-indigo-600 dark:text-indigo-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                            Batafsil ko'rish
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-12 md:py-20 bg-gray-50 dark:bg-gray-950">
+        <div class="container-custom">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4 dark:text-white">Mashhur
+                    turlar</h2>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto dark:text-gray-400">Eng yaxshi narxlarda
+                    ajoyib sayohat paketlari</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="mb-8">
+                <div class="relative max-w-2xl mx-auto">
+                    <input type="text" id="package-search"
+                        placeholder="Qayerga bormoqchisiz? (masalan: Dubay, Maldiv, ...)"
+                        class="w-full pl-12 pr-4 py-3 md:py-4 rounded-full border-2 border-gray-100 shadow-lg focus:border-primary-500 focus:ring-0 text-base md:text-lg transition-all outline-none dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:placeholder-gray-500">
+                    <svg class="w-6 h-6 text-gray-400 absolute left-4 top-1/2 transform -translate-y-1/2" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Filters -->
+                <div class="lg:col-span-1">
+                    <!-- Mobile Filter Toggle -->
+                    <button onclick="document.getElementById('filters-container').classList.toggle('hidden')"
+                        class="lg:hidden w-full flex items-center justify-between bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm mb-4 border border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white font-bold">
+                        <span>Filtrlar</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+
+                    <div id="filters-container"
+                        class="card p-6 lg:sticky lg:top-24 dark:bg-gray-900 dark:border dark:border-gray-800 hidden lg:block">
+                        <div class="flex justify-between items-end mb-6">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Filtrlar</h3>
+                            <button onclick="resetFilters()"
+                                class="text-sm text-primary-600 hover:text-primary-700">Tozalash</button>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">Narx
+                                oralig'i</label>
+                            <input type="range" id="price-range" min="0" max="20000000" step="500000"
+                                class="w-full accent-primary-600">
+                            <div class="flex justify-between text-sm text-gray-600 mt-2 dark:text-gray-400">
+                                <span>0 UZS</span>
+                                <span id="price-display">Max</span>
+                            </div>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="mb-6">
+                            <label
+                                class="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">Saralash</label>
+                            <select id="sort-select"
+                                class="input py-2 dark:bg-gray-800 dark:border-gray-700 dark:text-white">
+                                <option value="popularity">Mashhurlik bo'yicha</option>
+                                <option value="price-asc">Arzonroq oldin</option>
+                                <option value="price-desc">Qimmatroq oldin</option>
+                                <option value="duration">Davomiylik bo'yicha</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Packages Grid -->
+                <div class="lg:col-span-3">
+                    <div id="packages-count-display" class="mb-6 text-gray-600 dark:text-gray-400">
+                        <span class="font-semibold text-gray-900 dark:text-white" id="pkg-count">0</span> ta tur topildi
+                    </div>
+                    <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Packages injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 md:py-20 bg-white dark:bg-gray-900">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-6 dark:text-white">Nima
+                        uchun bizni
+                        tanlashadi?</h2>
+                    <p class="text-lg text-gray-600 mb-8 dark:text-gray-300">Biz O'zbekistonning eng ishonchli va
+                        professional sayohat
+                        agentligimiz. 10 yildan ortiq tajriba bilan minglab mijozlarimizga unutilmas sayohatlar taqdim
+                        etdik.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&q=80"
+                        class="rounded-xl shadow-medium h-48 md:h-64 w-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&q=80"
+                        class="rounded-xl shadow-medium h-48 md:h-64 w-full object-cover mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
+        <div class="container-custom text-center">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">Sayohatingizni bugun boshlang!</h2>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openBookingModal()" class="btn btn-accent btn-lg">Bron qilish</button>
+                <a href="tel:+998711234567" class="btn bg-white text-primary-700 hover:bg-gray-100 btn-lg">📞 Qo'ng'iroq
+                    qilish</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Uzbekistan Travel</h3>
+                    <p class="text-gray-400">Sizning ishonchli hamrohingiz.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Tezkor havolalar</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#hero" class="hover:text-white">Bosh sahifa</a></li>
+                        <li><a href="#packages" class="hover:text-white">Turlar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Aloqa</h4>
+                    <p class="text-gray-400">Toshkent sh., Amir Temur ko'chasi 1-uy</p>
+                    <p class="text-gray-400">+998 71 123 45 67</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] hidden transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div
+                class="bg-white/90 backdrop-blur-xl border border-white/50 shadow-2xl rounded-3xl w-full max-h-[90vh] overflow-y-auto dark:bg-gray-900/90 dark:border-gray-700/50">
+                <div class="p-6 border-b border-gray-100/50 flex justify-between items-center dark:border-gray-700/50">
+                    <h3
+                        class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-blue-600 dark:from-primary-400 dark:to-blue-400">
+                        Bron qilish</h3>
+                    <button onclick="closeBookingModal()"
+                        class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div id="booking-summary"
+                        class="mb-6 p-4 bg-white/50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700 hidden">
+                    </div>
+                    <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Ism
+                                    familiyangiz</label>
+                                <input type="text" required
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white"
+                                    placeholder="Abdulla Qodiriy">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Telefon
+                                    raqam</label>
+                                <input type="tel" required
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white"
+                                    placeholder="+998 90 123 45 67">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Mehmonlar
+                                    soni</label>
+                                <input type="number" min="1" value="1"
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50/50 border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all dark:bg-gray-800/50 dark:border-gray-700 dark:text-white">
+                            </div>
+
+                            <!-- Dynamic Add-ons Container -->
+                            <div id="booking-addons" class="hidden"></div>
+                        </div>
+                        <input type="hidden" id="booking-package-id">
+                        <button type="submit"
+                            class="btn btn-primary w-full py-4 rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transition-all font-bold text-lg mt-6">Bron
+                            qilish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="login-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeLoginModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <!-- Glass Card -->
+            <div
+                class="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl overflow-hidden">
+
+                <!-- Close Button -->
+                <button onclick="closeLoginModal()"
+                    class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+
+                <!-- Login Form -->
+                <div id="login-form-content" class="transition-all duration-300">
+                    <h3 class="text-3xl font-display text-white text-center mb-8">Kirish</h3>
+                    <form onsubmit="handleLoginSubmit(event)" class="space-y-6">
+                        <div class="space-y-1">
+                            <label class="text-white/80 text-sm ml-1">Login</label>
+                            <input type="text" required
+                                class="w-full bg-transparent border-b border-white/30 py-2 px-1 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors"
+                                placeholder="admin">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-white/80 text-sm ml-1">Parol</label>
+                            <input type="password" required
+                                class="w-full bg-transparent border-b border-white/30 py-2 px-1 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors"
+                                placeholder="••••••••">
+                            <div id="login-error-msg" class="hidden text-red-400 text-sm mt-1 ml-1 font-medium"></div>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-white text-gray-900 font-bold py-3 rounded-full hover:bg-gray-100 transition-all transform hover:-translate-y-0.5 shadow-lg mt-4">Kirish</button>
+                    </form>
+                    <div class="text-center mt-6">
+                        <p class="text-white/80 text-sm">Hisobingiz yo'qmi? <button type="button"
+                                onclick="toggleAuthMode('register')"
+                                class="font-bold text-white hover:underline">Ro'yxatdan o'tish</button></p>
+                    </div>
+                </div>
+
+                <!-- Register Form (Hidden by default) -->
+                <div id="register-form-content" class="hidden transition-all duration-300">
+                    <h3 class="text-3xl font-display text-white text-center mb-8">Ro'yxatdan o'tish</h3>
+                    <form onsubmit="handleRegisterSubmit(event)" class="space-y-5">
+                        <div class="space-y-1">
+                            <label class="text-white/80 text-sm ml-1">Ismingiz</label>
+                            <input type="text" required
+                                class="w-full bg-transparent border-b border-white/30 py-2 px-1 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-white/80 text-sm ml-1">Email</label>
+                            <input type="email" required
+                                class="w-full bg-transparent border-b border-white/30 py-2 px-1 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-white/80 text-sm ml-1">Parol</label>
+                            <input type="password" required
+                                class="w-full bg-transparent border-b border-white/30 py-2 px-1 text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-white text-gray-900 font-bold py-3 rounded-full hover:bg-gray-100 transition-all transform hover:-translate-y-0.5 shadow-lg mt-4">Ro'yxatdan
+                            o'tish</button>
+                    </form>
+                    <div class="text-center mt-6">
+                        <p class="text-white/80 text-sm">Hisobingiz bormi? <button type="button"
+                                onclick="toggleAuthMode('login')"
+                                class="font-bold text-white hover:underline">Kirish</button></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Details Modal with AI -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden" style="display: none;">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetailsModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl">
+            <div
+                class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 id="details-title" class="text-3xl font-bold text-white font-display">Tur haqida to'liq ma'lumot
+                    </h3>
+                    <button onclick="closeDetailsModal()" class="text-white/70 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="details-loading" class="text-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+                    <p class="text-white/80 text-lg">Sun'iy intellekt ma'lumotlarni tahlil qilmoqda...</p>
+                </div>
+
+                <div id="details-content" class="hidden text-white/90 space-y-4 leading-relaxed text-lg">
+                    <!-- AI Content will go here -->
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button onclick="closeDetailsModal()"
+                        class="px-6 py-2 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-colors border border-white/10">Yopish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/ai-assistant.js"></script>
+</body>
+
+</html>
